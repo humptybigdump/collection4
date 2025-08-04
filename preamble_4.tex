@@ -1,0 +1,24 @@
+\pagestyle{plain}
+
+% titlepage
+\include{sections/titlepage}
+
+% table of contents
+\tableofcontents
+\pagenumbering{Roman} %\setcounter{roemisch}{\value{page}}
+\newpage
+
+% list of figures
+\addcontentsline{toc}{chapter}{\listfigurename}
+\cleardoublepage\listoffigures
+\newpage
+
+% list of tables
+\addcontentsline{toc}{chapter}{\listtablename}
+\cleardoublepage\listoftables
+
+% list of abbreviations
+\include{sections/acronyms} 
+\cleardoublepage{}
+
+\pagenumbering{arabic}

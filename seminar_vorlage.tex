@@ -1,0 +1,327 @@
+%==============================================================================
+%
+%  seminar_vorlage.tex                                                 210409
+%  Vorlage für Seminararbeiten von Markus Neher
+%
+%==============================================================================
+\documentclass[a4paper,11pt]{article}
+%------------------------------------------------------------------------------
+%  include private LaTeX commands
+%------------------------------------------------------------------------------
+\input{mathcmds.pre}
+\input{seminar.pre}
+%------------------------------------------------------------------------------
+%
+\usepackage{pgfpages}
+%
+%------------------------------------------------------------------------------
+%  helvetica font
+%------------------------------------------------------------------------------
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\rmdefault}{phv}
+%------------------------------------------------------------------------------
+%  page format
+%------------------------------------------------------------------------------
+\setlength{\textheight}{24.50cm}
+\setlength{\textwidth}{15.9cm}
+\setlength{\topmargin}{-1.54cm}
+\setlength{\evensidemargin}{0.04cm}
+\setlength{\oddsidemargin}{0.04cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\arraycolsep}{2pt}
+\pagestyle{plain}
+\sloppy
+%
+%------------------------------------------------------------------------------
+%  local definitions
+%------------------------------------------------------------------------------
+%
+%  Abkürzungen
+%
+\renewcommand{\dh}{d.\/h.\ }
+%
+%------------------------------------------------------------------------------
+\begin{document}
+%------------------------------------------------------------------------------
+
+\begin{center}
+  % 
+  {\LARGE Betrag und Norm \\[1ex]
+    (Latex-Vorlage für eine Seminarausarbeitung)} \\[2ex] 
+  % 
+  {\large Lisa Musterstudent*in} \\[2ex]
+  % 
+  {\large Seminar \qq{Mathematik} / 0. Vortrag am 21.12.2112}
+  % 
+\end{center}
+
+%------------------------------------------------------------------------------
+\section{Der reelle Betrag}
+\label{sec_betrag}
+%------------------------------------------------------------------------------
+
+Diese Vorlage illustriert, wie verschiedene Textumgebungen (Sätze, Beispiele,
+etc.), mathematische Gleichungen und Graphiken in Latex umgesetzt werden
+können. 
+
+Im Handout zum Seminarvortrag sollen die wesentlichen Inhalte des
+Vortrags zusammengefasst werden - so ausführlich wie nötig und so kurz
+wie möglich.
+
+%------------------------------------------------------------------------------
+\section{Die Betragsfunktion}
+%------------------------------------------------------------------------------
+
+\begin{definition}
+  % 
+  Für $x \in \R$ heißt 
+  % 
+  \[  \abs x = \begin{cases}
+                 ~x & \text{für}~ x \geq 0, \\[1ex]
+                 -x & \text{für}~ x < 0 \\[1ex]
+               \end{cases}  \]
+   %
+   (absoluter) Betrag von $x$. Die Zahl $\abs x$ gibt den Abstand von $x$
+   zum Nullpunkt an.
+
+  \begin{center}
+    %
+    \begin{tikzpicture}[scale=0.75]
+      % 
+      \draw[thick, ->, >=stealth] (-6,0) -- (6,0);
+      \draw[thick] (-4,-0.15) -- (-4,0.15);
+      \draw[thick] (0,-0.15) -- (0,0.15);
+      \draw[thick] (3,-0.15) -- (3,0.15);
+      \draw[very thick, decorate, decoration={brace,mirror}] 
+           { (-4,-0.15) -- (0,-0.15) }; 
+      \draw[very thick, decorate, decoration={brace,mirror}] 
+           { (0,-0.15) -- (3,-0.15) }; 
+      \node at (-4,0.7)   { \large $x_1$ };
+      \node at (0,0.75)   { \large $0$ };
+      \node at (3,0.7)    { \large $x_2$ };
+      \node at (5.9,-0.6) { \large $x$ };
+      \node at (-2,-0.9)  { $\abs{x_1}$ };
+      \node at (1.5,-0.9) { $\abs{x_2}$ };
+      % 
+    \end{tikzpicture}
+    % 
+  \end{center}
+  % 
+\end{definition}
+
+%------------------------------------------------------------------------------
+\subsection*{Eigenschaften der Betragsfunktion}
+%------------------------------------------------------------------------------
+
+\begin{enumerate}
+  % 
+  \item%[] %
+    Für alle $x \in \R$ gilt: \quad $\abs x \geq x, ~~\abs x \geq -x$.  
+  \item%[] %
+    Für alle $x, y \in \R$ gilt: \quad 
+    $\abs{x \cdot y} = \abs x \cdot \abs y$. 
+  \item%[] %
+    Für alle $x, y \in \R$ mit $y \neq 0$ gilt: \quad 
+    $\ds \abs{\frac{x}{y}} = \frac{\abs x}{\abs y}$. 
+  \item%[] %
+    Sei $y \geq 0$ vorgegeben. Dann gilt: 
+    
+    \raisebox{6.5mm}{$\abs x \leq y \iff -y \leq x \leq y$.} \qquad 
+    % 
+    \begin{tikzpicture}[scale=0.5]
+      % 
+      \draw[thick, ->, >=stealth] (-4,0) -- (4,0);
+      \draw[thick] (-3,-0.15) -- (-3,0.15);
+      \draw[thick] (0,-0.15) -- (0,0.15);
+      \draw[thick] (3,-0.15) -- (3,0.15);
+      \draw[very thick, decorate, decoration={brace, mirror}] 
+           { (-3,-0.15) -- (3,-0.15) }; 
+      \node at (-3,0.7)   { \large $-y$ };
+      \node at (0,0.75)   { \large $0$ };
+      \node at (3,0.7)    { \large $y$ };
+      \node at (3.9,-0.6) { \large $\R$ };
+      \node at (0,-0.9)   { \fs Mögliche Werte von $x$ };
+      % 
+    \end{tikzpicture}
+  \item%[] %
+    Die Betragsfunktion erfüllt die Dreiecks-Ungleichung
+    
+    \hspace*{5.0mm} \raisebox{1.0cm}{$\abs{x+y} \leq \abs x + \abs y$.}
+    \hspace*{5.0mm}
+    \begin{tikzpicture}[scale=0.75]
+      % 
+      \draw[thick, ->, >=latex] (0,0) -- (3,0);
+      \draw[thick, ->, >=latex] (3,0) -- (4,2);
+      \draw[thick, ->, >=latex] (0,0) -- (4,2);
+      \node at (1.5,-0.25)             { \fs $x$ };
+      \node at (3.75,0.9)              { \fs $y$ };
+      \node[rotate=26.56] at (1.8,1.3) { \fs $x + y$ };
+      % 
+    \end{tikzpicture}
+    %
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\section{Metrische Räume}
+%------------------------------------------------------------------------------
+
+\begin{definition}
+  %
+  Sei $X$ eine nichtleere Menge. Falls jedem Paar $(x,y)$ zweier Elemente $x,\,
+  y \in X$ ein \textbf{Abstand} $d(x,y)$ mit den Eigenschaften
+  %
+  \begin{align*}
+    % 
+    & \text{(i)} \phantom{(iii)} d(x,y) \geq 0,~~ 
+    d(x,y) = 0 \Leftrightarrow x=y \quad  && \text{(Definitheit)} \\[0.5ex]
+    %
+    & \text{(ii)} \phantom{(ii)} d(x,y) = d(y,x) && \text{(Symmetrie)}
+    \\[0.5ex] 
+    %
+    & \text{(iii)} \phantom{(i)} d(x,z) \leq d(x,y) + d(y,z) 
+    && \text{(Dreiecks-Ugl.)}
+    %
+  \end{align*}
+  %
+  zugeordnet ist, heißt $d$ \textbf{Metrik} auf $X$ und $X$ \textbf{metrischer
+    Raum}. 
+  %
+\end{definition}
+
+%------------------------------------------------------------------------------
+\subsection*{Beispiele metrischer Räume}
+%------------------------------------------------------------------------------
+
+\begin{enumerate}
+  %
+  \item%[] %
+    Diskrete Metrik: $d(x,y) = 1$ für $x \neq y$. 
+  \item%[] %
+    Sei $f \colon \R \to \R$ injektiv. Dann definiert $d(x,y) = \abs{ f(x) -
+      f(y) }$ eine Metrik auf $\R$.
+
+    \ZB $f(x) = e^x$:~~ $d(x,y) = \abs{ e^x - e^y }$.
+  %
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\section{Metrik, Norm, Skalarprodukt in linearen Räumen}
+%------------------------------------------------------------------------------
+
+Es sei $V$ ein reeller Vektorraum. Die Anschauung im $\R^2$ und $\R^3$ zeigt,
+dass für eine Metrik $d$ in $V$ die folgenden zusätzlichen Eigenschaften
+wünschenswert sind:
+%
+\begin{enumerate}
+  %
+  \item[(vi)] %
+    Der Abstand ist verschiebungsinvariant, \dh für beliebige $x,\,
+    y\,, z \in V$ gilt
+    %
+    \[  d(x,y) = d(x+z,y+z).  \]
+    %
+  \item[(v)] %
+    Homogenität: Der Abstand des Vektors $\alpha x$ zum Ursprung wächst
+    proportional zu $\abs \alpha \in \R$: 
+    %
+    \[  d(\alpha x,0) = \abs{\alpha} d(x,0).  \]
+    % 
+\end{enumerate}
+
+\begin{lemma}
+  %
+  Es sei $V$ ein reeller Vektorraum. Eine Metrik $d$ in $V$ mit den
+  Eigenschaften (i)-(v) erfüllt: 
+  %
+  \begin{align*}
+    % 
+    & \text{(i')} \phantom{(iii)} d(x,0) \geq 0,~~ 
+    d(x,0) = 0 \Leftrightarrow x=0 \quad  && \text{(Definitheit)} \\[0.5ex]
+    %
+    & \text{(ii')} \phantom{(ii)} d(\alpha x,0) = \abs{\alpha} d(x,0). 
+    && \text{(Homogenität)} \\[0.5ex]
+    %
+    & \text{(iii')} \phantom{(i)} d(x+y,0)  \leq d(x,0) + d(y,0) 
+    && \text{(Dreiecks-Ugl.)}
+    %
+  \end{align*}
+  %
+\end{lemma}
+
+\begin{beweis}
+  %
+  (i') ist ein Spezialfall von (i),~ (ii') ist (v).~ (iii') folgt aus 
+  %
+  \[  d(x+y,0) \stackrel{\text{(iv)}}{=} d(x,-y) 
+      \stackrel{\text{(iii)}}{\leq} d(x,0) + d(0,-y) 
+      \stackrel{\text{(ii,v)}}{=} d(x,0) + d(y,0).  \]
+  %
+\end{beweis}
+
+%------------------------------------------------------------------------------
+\section{Norm in linearen Räumen}
+%------------------------------------------------------------------------------
+
+Setzt man $\norm x := d(x,0)$ und fordert für $\norm .$ die Eigenschaften
+(i')-(iii'), erhält man eine Norm in $V$.
+
+\begin{definition}
+  %
+  Eine Abb. $\norm . \colon V \to \R_0^+$ heißt Norm, wenn gilt:
+  % 
+  \begin{align*}
+    % 
+    & \text{(1)} \quad \norm{ x } \geq 0,~~ 
+    \norm{ x } = 0 \Leftrightarrow x=0 \quad  && \text{(Definitheit)} \\[0.5ex]
+    % 
+    & \text{(2)} \quad \norm{ \alpha x } = \abs{ \alpha } \norm{ x } &&
+    \text{(Homogenität)} \\[0.5ex]
+    % 
+    & \text{(3)} \quad \norm{ x + y } \leq \norm{ x } + \norm{ y } 
+    && \text{(Dreiecks-Ugl.)}
+    % 
+  \end{align*}
+  %
+\end{definition}
+
+\textbf{Umkehrung}: Jede Norm induziert durch $d(x,y) = \norm{x-y}$ eine
+verschiebungsinvariante homogene Metrik in $V$.
+
+%------------------------------------------------------------------------------
+\section{Parallelogrammgleichung}
+%------------------------------------------------------------------------------
+
+Die Euklid-Norm in $\R^2$ erfüllt
+%
+\[ \text{(PG)} \quad 
+   \norm{x+y}^2 + \norm{x-y}^2 = 2 \left( \norm{x}^2 + \norm{y}^2 \right).  \]
+
+\begin{center}
+  %
+  \begin{tikzpicture}
+    % 
+    \draw[thick, ->, >=latex] (0,0) -- (4.5,0.75);
+    \draw[thick, ->, >=latex] (0,0) -- (3,3);
+    \draw (4.5,0.75) -- (7.5,3.75) -- (3,3);
+    \draw[blue, ->, >=latex] (0,0) -- (7.5,3.75);
+    \draw[blue, ->, >=latex] (3,3) -- (4.5,0.75);
+    \node[below] at (2.25,0.375) { $x$ };
+    \node[left] at (1.5,1.5) { $y$ };
+    \node[blue, rotate=27] at (5.1,2.8) { $x+y$ };
+    \node[blue, rotate=-56] at (3.6,2.5) { $x-y$ };
+    % 
+  \end{tikzpicture}
+  % 
+\end{center}
+ 
+(Beweis z.\/B. mit Kosinussatz).
+
+%------------------------------------------------------------------------------
+\end{document}
+%==============================================================================
+%
+%  seminar_vorlage.tex
+%  Vorlage für Seminararbeiten von Markus Neher
+%
+%==============================================================================

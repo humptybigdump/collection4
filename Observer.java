@@ -1,0 +1,6 @@
+package de.paulh.mvc.observer;
+
+public interface Observer {
+
+    void update();
+}

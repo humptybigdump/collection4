@@ -1,0 +1,197 @@
+%==============================================================================
+%
+%  presentation_vorlage.tex                                            201030
+%  Latex-Vorlage einer Präsentation
+%
+%==============================================================================
+\documentclass[ngerman]{beamer}
+%\documentclass[handout,ngerman]{beamer}
+%------------------------------------------------------------------------------
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}
+  \setbeamercovered{transparent}        % transparent preview of page
+  \beamertemplatenavigationsymbolsempty % no navigation via footline
+  % page numbers in footline for theme default:
+  % \setbeamertemplate{footline}[frame number]
+  % page numbers in footline for theme Warsaw:
+  \setbeamertemplate{page number in head/foot}[framenumber]
+  % page numbers in footline for theme Warsaw, including total frame number:
+  % \setbeamertemplate{page number in head/foot}[totalframenumber]
+}
+\usepackage{pgfpages}
+% \pgfpagesuselayout{resize to}[a4paper,border shrink=5mm,landscape]
+% \pgfpagesuselayout{2 on 1}[a4paper,border shrink=5mm]
+% \pgfpagesuselayout{4 on 1}[a4paper,border shrink=5mm,landscape]
+% \pgfpagesuselayout{8 on 1}[a4paper,border shrink=5mm]
+% \pgfpagesuselayout{16 on 1}[a4paper,border shrink=5mm,landscape]
+%
+%------------------------------------------------------------------------------
+%  include private LaTeX commands
+%------------------------------------------------------------------------------
+\input{mathcmds.pre}
+\input{lecture.pre}
+%------------------------------------------------------------------------------
+%  local definitions
+%------------------------------------------------------------------------------
+%
+%  Textbreite für Graphiken
+%
+\newlength{\globaltw}
+\setlength{\globaltw}{\textwidth}
+%
+%  Abkürzungen
+%
+\renewcommand{\dh}{d.\/h.\xspace}
+\newcommand{\Mr}{{\cal M}_r}
+\newcommand{\TU}{{\cal T}_U}
+\newcommand{\TV}{{\cal T}_V}
+\newcommand{\TY}{{\cal T}_Y}
+\newcommand{\Vmr}{{\cal V}_{m,r}}
+\newcommand{\Vnr}{{\cal V}_{n,r}}
+\newcommand{\Rmr}{\R^{m \times r}}
+\newcommand{\Rnr}{\R^{n \times r}}
+%
+%\usepackage{ifthen}
+%\usepackage{animate}
+%\newcounter{m}
+%
+% externalize pgfplots
+% bei neuen Plots muss das Dokument einmal mit pdflatex -shell-escape übersetzt
+% werden 
+%
+%\usepgfplotslibrary{external}
+%\tikzexternalize[prefix=figures/]
+%
+%------------------------------------------------------------------------------
+
+\title{Ein interessantes Thema zum Vortragen}
+
+\author[Seminar 2020]{Markus Neher}
+
+\institute
+{
+  Karlsruher Institut für Technologie \\
+  Institut für Angewandte und Numerische Mathematik}
+
+\date{}
+
+%------------------------------------------------------------------------------
+\begin{document}
+%------------------------------------------------------------------------------
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%------------------------------------------------------------------------------
+\secslid{Problemstellung}
+%------------------------------------------------------------------------------
+
+%------------------------------------------------------------------------------
+\begin{frame}{Motivation}
+%------------------------------------------------------------------------------
+
+\textbf{Geg.:}~ Matrix-Dgl 
+%
+\[  (A) \quad A'(t) = F\big(A(t)\big), \quad A(t_0) = A_0  \]
+%
+mit räumlich begrenzter Lösung für alle $t \in [t_0,T]$.
+
+\begin{center}
+  %
+  \textbf{Für jedes $t \in [t_0,T]$ sind nur wenige $a_{ij}$ ungleich Null.}
+  %
+\end{center}
+
+\textbf{Idee:}~ Approximiere $A_0$ durch Matrix $Y_0$ mit niederem Rang und
+löse anstelle von $(A)$
+%
+\[  (Y) \quad Y'(t) = G\big(Y(t)\big), \quad Y(t_0) = Y_0,  \]
+%
+sodass ~$A(t) \approx Y(t)$~ für alle ~$t \in [t_0,T]$~ gilt. \\[2ex]
+
+\end{frame}
+
+%------------------------------------------------------------------------------
+\secslid{Quasi-Struktur nach Mayer \& Müller}
+%------------------------------------------------------------------------------
+
+%------------------------------------------------------------------------------
+\begin{frame}{Notation}
+%------------------------------------------------------------------------------
+
+\begin{itemize}
+  %
+  \item%[] %
+    $A(t) \in \Rmn$, differenzierbar, $t \in [t_0,T]$. \\[2ex]
+  \item%[] %
+    $\norm{.} = \norm{.}_F$. \\[2ex]
+  \item%[] %
+    $\Mr = \big\{ X \in \Rmn: \operatorname{rang} X \leq r \big\}$. \\[2ex]
+    % 
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------------------------------------
+\begin{frame}{Beispiel: $S^2$}
+%------------------------------------------------------------------------------
+
+\begin{center}
+  %
+  \begin{tikzpicture} % 
+    %
+    \begin{axis}[width=9.0cm, height=9.0cm, axis lines=none, 
+      xmin=-1.5, xmax=1.5, ymin=-1.5, ymax=1.5]
+      \def\neig{35} 
+      \filldraw[ball color=white] (axis cs:0,0) circle (1);
+      % Breitengrade
+      \foreach \t [evaluate=\t as \phj using tan(\neig)*cot(\t)]
+                  %[evaluate=\t as \phk using max(-1,min(1,\phj))]
+                  % max/min führen hier zu unverständlichen Fehlermeldungen
+                  [evaluate=\t as \phl using acos(\phj)]
+      in {45,60,...,135} {
+         \addplot[dashed, samples=90, domain=-\phl:\phl]
+          ( { sin(x)*sin(\t) }, 
+            { sin(\neig)*cos(x)*sin(\t)+cos(\neig)*cos(\t) } );
+         \addplot[samples=90, domain=\phl:360-\phl]
+          ( { sin(x)*sin(\t) }, 
+            { sin(\neig)*cos(x)*sin(\t)+cos(\neig)*cos(\t) } ); }
+      \foreach \t in {15,30} {
+        \addplot[samples=90, domain=0:360]
+          ( { sin(x)*sin(\t) }, 
+            { sin(\neig)*cos(x)*sin(\t)+cos(\neig)*cos(\t) } ); }
+      \foreach \t in {150,165} {
+        \addplot[dashed, samples=90, domain=0:360]
+          ( { sin(x)*sin(\t) }, 
+            { sin(\neig)*cos(x)*sin(\t)+cos(\neig)*cos(\t) } ); }
+      % Längengrade
+      \foreach \t in {-75,-45,...,75} {
+        \addplot[samples=90, 
+                 domain=atan(tan(\neig)/cos(\t))-180:atan(tan(\neig)/cos(\t))]
+          ( { sin(\t)*sin(x) }, 
+            { sin(\neig)*cos(\t)*sin(x)+cos(\neig)*cos(x) } ); }
+      \foreach \t in {-75,-45,...,75} {
+        \addplot[dashed, samples=90, 
+                 domain=atan(tan(\neig)/cos(\t)):atan(tan(\neig)/cos(\t))+180]
+          ( { sin(\t)*sin(x) }, 
+            { sin(\neig)*cos(\t)*sin(x)+cos(\neig)*cos(x) } ); }
+      %
+    \end{axis}
+    %
+  \end{tikzpicture}
+  %
+\end{center}
+
+\end{frame}
+
+%------------------------------------------------------------------------------
+\end{document}
+%==============================================================================
+%
+%  presentation_vorlage.tex
+%  Latex-Vorlage einer Präsentation
+%
+%==============================================================================

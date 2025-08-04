@@ -1,0 +1,25 @@
+\pagenumbering{roman}
+
+%Titelblatt
+\include{sections/titlepage}
+
+%Inhaltsverzeichnis
+\tableofcontents\newcounter{roemisch} %\setcounter{roemisch}{\value{page}}
+\newpage
+
+%Abbildungsverzeichnis
+\addcontentsline{toc}{chapter}{\listfigurename}
+\cleardoublepage\listoffigures
+\newpage
+
+%Tabellenverzeichnis
+\addcontentsline{toc}{chapter}{\listtablename}
+\cleardoublepage\listoftables
+
+%Abkürzungsverzeichnis
+\include{sections/acronyms} 
+\cleardoublepage
+
+\pagenumbering{arabic}
+
+

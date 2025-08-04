@@ -1,0 +1,187 @@
+\clearpage
+\section{Decision trees}
+Tree design: Theoretical measure of information in
+ID3-multi-tree (including statistical estimate) with 1 trees
+
+
+
+\begin{footnotesize}
+\begin{center}
+\bottomcaption{\label{???} Relevance of feature from decision tree} 
+\tablehead {\hline Nodes&Parent&Branching&$y$&$x_i$ & Errors & Examples \\ \hline }
+\tabletail{\hline \multicolumn{7}{|r|} {to be continued} \\ \hline} 
+\tablelasttail{\hline} 
+\begin{supertabular}{|lcccccc}
+$v_{1} (R) $ & -- & -- & $B_{2}$ & $S1 Trendminimum Bereich III              $ &1200 & 1440  \tabularnewline
+ $v_{2}    $ & $v_{1}$ & $A_{26,1}$ & $B_{3}$& $(S1-S2) rel. Minimum Bereich III         $ &13 & 134  \tabularnewline
+ $v_{3}    $ & $v_{1}$ & $A_{26,2}$ & $B_{6}$& $(S1(/S1+S2)) Trendmaximum Bereich IV     $ &107 & 254  \tabularnewline
+ $v_{4}    $ & $v_{1}$ & $A_{26,3}$ & $B_{2}$& $(S1(/S1+S2)) rel. Summe Bereich IV       $ &201 & 305  \tabularnewline
+ $v_{5}    $ & $v_{1}$ & $A_{26,4}$ & $B_{4}$& $S1 rel. Maximum Bereich II               $ &166 & 347  \tabularnewline
+ $v_{6}    $ & $v_{1}$ & $A_{26,5}$ & $B_{5}$& $(S1-S2) rel. Dauer Bereich IV            $ &162 & 400  \tabularnewline
+ $v_{7} (E)$ & $v_{2}$ & $A_{65,2}$ & $B_{3}$&  -- &0 & 12  \tabularnewline
+ $v_{8}    $ & $v_{2}$ & $A_{65,3}$ & $B_{3}$& $(S1(/S1+S2)) rel. Dauer Bereich II       $ &1 & 110  \tabularnewline
+ $v_{9} (E)$ & $v_{2}$ & $A_{65,4}$ & $B_{6}$&  -- &0 & 12  \tabularnewline
+ $v_{10} (E)$ & $v_{3}$ & $A_{108,1}$ & $B_{6}$&  -- &0 & 134  \tabularnewline
+ $v_{11}    $ & $v_{3}$ & $A_{108,2}$ & $B_{6}$& $S1 Stand.abw Bereich IV                  $ &6 & 19  \tabularnewline
+ $v_{12}    $ & $v_{3}$ & $A_{108,3}$ & $B_{3}$& $(S1(/S1+S2)) rel. Summe Bereich II       $ &1 & 15  \tabularnewline
+ $v_{13}    $ & $v_{3}$ & $A_{108,4}$ & $B_{3}$& $S1 rel. Dauer Bereich IV                 $ &4 & 39  \tabularnewline
+ $v_{14} (E)$ & $v_{3}$ & $A_{108,5}$ & $B_{3}$&  -- &0 & 47  \tabularnewline
+ $v_{15}    $ & $v_{4}$ & $A_{99,1}$ & $B_{6}$& $S1 Dauer Bereich IV                      $ &44 & 99  \tabularnewline
+ $v_{16}    $ & $v_{4}$ & $A_{99,2}$ & $B_{1}$& $S1 Summe Bereich IV                      $ &37 & 78  \tabularnewline
+ $v_{17}    $ & $v_{4}$ & $A_{99,3}$ & $B_{4}$& $S1 Summe Bereich IV                      $ &21 & 32  \tabularnewline
+ $v_{18}    $ & $v_{4}$ & $A_{99,4}$ & $B_{2}$& $S1 Dauer Bereich II                      $ &1 & 54  \tabularnewline
+ $v_{19} (E)$ & $v_{4}$ & $A_{99,5}$ & $B_{2}$&  -- &0 & 42  \tabularnewline
+ $v_{20}    $ & $v_{5}$ & $A_{10,1}$ & $B_{4}$& $(S1(/S1+S2)) rel. Summe Bereich IV       $ &6 & 141  \tabularnewline
+ $v_{21}    $ & $v_{5}$ & $A_{10,2}$ & $B_{4}$& $(S1(/S1+S2)) rel. Summe Bereich IV       $ &34 & 77  \tabularnewline
+ $v_{22}    $ & $v_{5}$ & $A_{10,3}$ & $B_{2}$& $S1 rel. Summe Bereich II                 $ &14 & 64  \tabularnewline
+ $v_{23}    $ & $v_{5}$ & $A_{10,4}$ & $B_{1}$& $S1 rel. Summe Bereich II                 $ &10 & 40  \tabularnewline
+ $v_{24}    $ & $v_{5}$ & $A_{10,5}$ & $B_{1}$& $S1 rel. Summe Bereich II                 $ &9 & 25  \tabularnewline
+ $v_{25}    $ & $v_{6}$ & $A_{60,1}$ & $B_{5}$& $(S1(/S1+S2)) Dauer Bereich II            $ &32 & 270  \tabularnewline
+ $v_{26}    $ & $v_{6}$ & $A_{60,2}$ & $B_{1}$& $(S1-S2) Dauer Bereich II                 $ &1 & 23  \tabularnewline
+ $v_{27} (E)$ & $v_{6}$ & $A_{60,3}$ & $B_{1}$&  -- &0 & 67  \tabularnewline
+ $v_{28}    $ & $v_{6}$ & $A_{60,4}$ & $B_{1}$& $S1 Dauer Bereich IV                      $ &1 & 5  \tabularnewline
+ $v_{29} (E)$ & $v_{6}$ & $A_{60,5}$ & $B_{2}$&  -- &0 & 35  \tabularnewline
+ $v_{30} (E)$ & $v_{8}$ & $A_{85,2}$ & $B_{3}$&  -- &0 & 1  \tabularnewline
+ $v_{31} (E)$ & $v_{8}$ & $A_{85,3}$ & $B_{3}$&  -- &0 & 41  \tabularnewline
+ $v_{32} (E)$ & $v_{8}$ & $A_{85,4}$ & $B_{3}$&  -- &0 & 65  \tabularnewline
+ $v_{33}    $ & $v_{8}$ & $A_{85,5}$ & $B_{3}$& $S1 Dauer Bereich II                      $ &1 & 3  \tabularnewline
+ $v_{34}    $ & $v_{11}$ & $A_{24,1}$ & $B_{6}$& $S1 Filterkreuzungen Bereich II           $ &1 & 4  \tabularnewline
+ $v_{35} (E)$ & $v_{11}$ & $A_{24,2}$ & $B_{6}$&  -- &0 & 10  \tabularnewline
+ $v_{36} (E)$ & $v_{11}$ & $A_{24,3}$ & $B_{2}$&  -- &0 & 3  \tabularnewline
+ $v_{37} (E)$ & $v_{11}$ & $A_{24,4}$ & $B_{1}$&  -- &0 & 2  \tabularnewline
+ $v_{38} (E)$ & $v_{12}$ & $A_{97,3}$ & $B_{2}$&  -- &0 & 1  \tabularnewline
+ $v_{39} (E)$ & $v_{12}$ & $A_{97,4}$ & $B_{3}$&  -- &0 & 3  \tabularnewline
+ $v_{40} (E)$ & $v_{12}$ & $A_{97,5}$ & $B_{3}$&  -- &0 & 11  \tabularnewline
+ $v_{41}    $ & $v_{13}$ & $A_{6,1}$ & $B_{3}$& $(S1-S2) rel. Summe Bereich IV            $ &1 & 10  \tabularnewline
+ $v_{42} (E)$ & $v_{13}$ & $A_{6,2}$ & $B_{3}$&  -- &0 & 26  \tabularnewline
+ $v_{43}    $ & $v_{13}$ & $A_{6,3}$ & $B_{2}$& $S1 Dauer Bereich II                      $ &1 & 2  \tabularnewline
+ $v_{44} (E)$ & $v_{13}$ & $A_{6,4}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{45}    $ & $v_{15}$ & $A_{3,1}$ & $B_{1}$& $S1 Dauer Bereich II                      $ &1 & 42  \tabularnewline
+ $v_{46}    $ & $v_{15}$ & $A_{3,2}$ & $B_{6}$& $S1 rel. Dauer Bereich IV                 $ &2 & 28  \tabularnewline
+ $v_{47}    $ & $v_{15}$ & $A_{3,3}$ & $B_{6}$& $S1 rel. Maximum Bereich IV               $ &1 & 24  \tabularnewline
+ $v_{48} (E)$ & $v_{15}$ & $A_{3,4}$ & $B_{6}$&  -- &0 & 5  \tabularnewline
+ $v_{49}    $ & $v_{16}$ & $A_{15,1}$ & $B_{1}$& $(S1-S2) Trendmaximum Bereich IV          $ &4 & 45  \tabularnewline
+ $v_{50}    $ & $v_{16}$ & $A_{15,2}$ & $B_{3}$& $(S1(/S1+S2)) rel. Minimum Bereich III    $ &14 & 25  \tabularnewline
+ $v_{51}    $ & $v_{16}$ & $A_{15,3}$ & $B_{6}$& $(S1(/S1+S2)) rel. Summe Bereich III      $ &3 & 6  \tabularnewline
+ $v_{52} (E)$ & $v_{16}$ & $A_{15,5}$ & $B_{4}$&  -- &0 & 2  \tabularnewline
+ $v_{53} (E)$ & $v_{17}$ & $A_{15,1}$ & $B_{1}$&  -- &0 & 3  \tabularnewline
+ $v_{54}    $ & $v_{17}$ & $A_{15,2}$ & $B_{3}$& $S1 Stand.abw Bereich II                  $ &4 & 10  \tabularnewline
+ $v_{55}    $ & $v_{17}$ & $A_{15,3}$ & $B_{2}$& $S1 Dauer Bereich II                      $ &2 & 9  \tabularnewline
+ $v_{56} (E)$ & $v_{17}$ & $A_{15,4}$ & $B_{6}$&  -- &0 & 1  \tabularnewline
+ $v_{57} (E)$ & $v_{17}$ & $A_{15,5}$ & $B_{4}$&  -- &0 & 9  \tabularnewline
+ $v_{58} (E)$ & $v_{18}$ & $A_{1,1}$ & $B_{2}$&  -- &0 & 53  \tabularnewline
+ $v_{59} (E)$ & $v_{18}$ & $A_{1,2}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{60}    $ & $v_{20}$ & $A_{99,1}$ & $B_{4}$& $S1 rel. Summe Bereich III                $ &1 & 5  \tabularnewline
+ $v_{61}    $ & $v_{20}$ & $A_{99,2}$ & $B_{4}$& $(S1-S2) Dauer Bereich II                 $ &1 & 31  \tabularnewline
+ $v_{62} (E)$ & $v_{20}$ & $A_{99,3}$ & $B_{4}$&  -- &0 & 76  \tabularnewline
+ $v_{63}    $ & $v_{20}$ & $A_{99,4}$ & $B_{4}$& $S1 Trendmaximum Bereich II               $ &1 & 26  \tabularnewline
+ $v_{64} (E)$ & $v_{20}$ & $A_{99,5}$ & $B_{2}$&  -- &0 & 3  \tabularnewline
+ $v_{65}    $ & $v_{21}$ & $A_{99,1}$ & $B_{4}$& $(S1-S2) rel. Dauer Bereich III           $ &2 & 10  \tabularnewline
+ $v_{66} (E)$ & $v_{21}$ & $A_{99,2}$ & $B_{4}$&  -- &0 & 17  \tabularnewline
+ $v_{67}    $ & $v_{21}$ & $A_{99,3}$ & $B_{4}$& $(S1(/S1+S2)) Trendminimum Bereich III    $ &2 & 17  \tabularnewline
+ $v_{68}    $ & $v_{21}$ & $A_{99,4}$ & $B_{2}$& $(S1-S2) rel. Dauer Bereich III           $ &3 & 20  \tabularnewline
+ $v_{69} (E)$ & $v_{21}$ & $A_{99,5}$ & $B_{2}$&  -- &0 & 13  \tabularnewline
+ $v_{70} (E)$ & $v_{22}$ & $A_{16,1}$ & $B_{2}$&  -- &0 & 31  \tabularnewline
+ $v_{71}    $ & $v_{22}$ & $A_{16,2}$ & $B_{2}$& $(S1-S2) rel. Summe Bereich III           $ &2 & 21  \tabularnewline
+ $v_{72}    $ & $v_{22}$ & $A_{16,3}$ & $B_{1}$& $S1 Dauer Bereich IV                      $ &2 & 9  \tabularnewline
+ $v_{73} (E)$ & $v_{22}$ & $A_{16,4}$ & $B_{1}$&  -- &0 & 2  \tabularnewline
+ $v_{74} (E)$ & $v_{22}$ & $A_{16,5}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{75} (E)$ & $v_{23}$ & $A_{16,1}$ & $B_{2}$&  -- &0 & 4  \tabularnewline
+ $v_{76} (E)$ & $v_{23}$ & $A_{16,2}$ & $B_{2}$&  -- &0 & 3  \tabularnewline
+ $v_{77} (E)$ & $v_{23}$ & $A_{16,3}$ & $B_{6}$&  -- &0 & 3  \tabularnewline
+ $v_{78} (E)$ & $v_{23}$ & $A_{16,4}$ & $B_{1}$&  -- &0 & 30  \tabularnewline
+ $v_{79} (E)$ & $v_{24}$ & $A_{16,1}$ & $B_{2}$&  -- &0 & 1  \tabularnewline
+ $v_{80} (E)$ & $v_{24}$ & $A_{16,2}$ & $B_{2}$&  -- &0 & 2  \tabularnewline
+ $v_{81} (E)$ & $v_{24}$ & $A_{16,3}$ & $B_{6}$&  -- &0 & 2  \tabularnewline
+ $v_{82}    $ & $v_{24}$ & $A_{16,4}$ & $B_{1}$& $S1 Dauer Bereich II                      $ &1 & 17  \tabularnewline
+ $v_{83}    $ & $v_{24}$ & $A_{16,5}$ & $B_{5}$& $S1 Dauer Bereich II                      $ &1 & 3  \tabularnewline
+ $v_{84}    $ & $v_{25}$ & $A_{82,1}$ & $B_{4}$& $(S1-S2) rel. Maximum Bereich IV          $ &1 & 32  \tabularnewline
+ $v_{85} (E)$ & $v_{25}$ & $A_{82,2}$ & $B_{5}$&  -- &0 & 68  \tabularnewline
+ $v_{86} (E)$ & $v_{25}$ & $A_{82,3}$ & $B_{5}$&  -- &0 & 142  \tabularnewline
+ $v_{87} (E)$ & $v_{25}$ & $A_{82,4}$ & $B_{5}$&  -- &0 & 28  \tabularnewline
+ $v_{88} (E)$ & $v_{26}$ & $A_{55,1}$ & $B_{1}$&  -- &0 & 22  \tabularnewline
+ $v_{89} (E)$ & $v_{26}$ & $A_{55,2}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{90} (E)$ & $v_{28}$ & $A_{3,1}$ & $B_{1}$&  -- &0 & 4  \tabularnewline
+ $v_{91} (E)$ & $v_{28}$ & $A_{3,2}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{92} (E)$ & $v_{33}$ & $A_{1,2}$ & $B_{6}$&  -- &0 & 1  \tabularnewline
+ $v_{93} (E)$ & $v_{33}$ & $A_{1,3}$ & $B_{3}$&  -- &0 & 2  \tabularnewline
+ $v_{94} (E)$ & $v_{34}$ & $A_{19,1}$ & $B_{6}$&  -- &0 & 3  \tabularnewline
+ $v_{95} (E)$ & $v_{34}$ & $A_{19,2}$ & $B_{3}$&  -- &0 & 1  \tabularnewline
+ $v_{96} (E)$ & $v_{41}$ & $A_{72,2}$ & $B_{3}$&  -- &0 & 9  \tabularnewline
+ $v_{97} (E)$ & $v_{41}$ & $A_{72,3}$ & $B_{1}$&  -- &0 & 1  \tabularnewline
+ $v_{98} (E)$ & $v_{43}$ & $A_{1,1}$ & $B_{2}$&  -- &0 & 1  \tabularnewline
+ $v_{99} (E)$ & $v_{43}$ & $A_{1,2}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{100} (E)$ & $v_{45}$ & $A_{1,1}$ & $B_{1}$&  -- &0 & 41  \tabularnewline
+ $v_{101} (E)$ & $v_{45}$ & $A_{1,2}$ & $B_{6}$&  -- &0 & 1  \tabularnewline
+ $v_{102}    $ & $v_{46}$ & $A_{6,1}$ & $B_{6}$& $S1 rel. Summe Bereich III                $ &1 & 6  \tabularnewline
+ $v_{103} (E)$ & $v_{46}$ & $A_{6,2}$ & $B_{6}$&  -- &0 & 21  \tabularnewline
+ $v_{104} (E)$ & $v_{46}$ & $A_{6,3}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{105} (E)$ & $v_{47}$ & $A_{12,2}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{106} (E)$ & $v_{47}$ & $A_{12,5}$ & $B_{6}$&  -- &0 & 23  \tabularnewline
+ $v_{107} (E)$ & $v_{49}$ & $A_{81,1}$ & $B_{1}$&  -- &0 & 1  \tabularnewline
+ $v_{108} (E)$ & $v_{49}$ & $A_{81,2}$ & $B_{1}$&  -- &0 & 6  \tabularnewline
+ $v_{109} (E)$ & $v_{49}$ & $A_{81,3}$ & $B_{1}$&  -- &0 & 14  \tabularnewline
+ $v_{110} (E)$ & $v_{49}$ & $A_{81,4}$ & $B_{1}$&  -- &0 & 20  \tabularnewline
+ $v_{111} (E)$ & $v_{49}$ & $A_{81,5}$ & $B_{4}$&  -- &0 & 4  \tabularnewline
+ $v_{112} (E)$ & $v_{50}$ & $A_{92,1}$ & $B_{3}$&  -- &0 & 9  \tabularnewline
+ $v_{113}    $ & $v_{50}$ & $A_{92,2}$ & $B_{3}$& $S1 Maximum Bereich IV                    $ &2 & 3  \tabularnewline
+ $v_{114} (E)$ & $v_{50}$ & $A_{92,3}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{115}    $ & $v_{50}$ & $A_{92,4}$ & $B_{6}$& $S1 Trendmaximum Bereich II               $ &1 & 3  \tabularnewline
+ $v_{116}    $ & $v_{50}$ & $A_{92,5}$ & $B_{6}$& $S1 Filterkreuzungen Bereich IV           $ &1 & 9  \tabularnewline
+ $v_{117} (E)$ & $v_{51}$ & $A_{98,1}$ & $B_{3}$&  -- &0 & 2  \tabularnewline
+ $v_{118} (E)$ & $v_{51}$ & $A_{98,2}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{119} (E)$ & $v_{51}$ & $A_{98,3}$ & $B_{6}$&  -- &0 & 3  \tabularnewline
+ $v_{120} (E)$ & $v_{54}$ & $A_{22,2}$ & $B_{3}$&  -- &0 & 6  \tabularnewline
+ $v_{121} (E)$ & $v_{54}$ & $A_{22,3}$ & $B_{4}$&  -- &0 & 2  \tabularnewline
+ $v_{122} (E)$ & $v_{54}$ & $A_{22,4}$ & $B_{2}$&  -- &0 & 2  \tabularnewline
+ $v_{123} (E)$ & $v_{55}$ & $A_{1,1}$ & $B_{2}$&  -- &0 & 7  \tabularnewline
+ $v_{124} (E)$ & $v_{55}$ & $A_{1,2}$ & $B_{6}$&  -- &0 & 1  \tabularnewline
+ $v_{125} (E)$ & $v_{55}$ & $A_{1,3}$ & $B_{3}$&  -- &0 & 1  \tabularnewline
+ $v_{126} (E)$ & $v_{60}$ & $A_{17,1}$ & $B_{3}$&  -- &0 & 1  \tabularnewline
+ $v_{127} (E)$ & $v_{60}$ & $A_{17,2}$ & $B_{4}$&  -- &0 & 4  \tabularnewline
+ $v_{128} (E)$ & $v_{61}$ & $A_{55,1}$ & $B_{4}$&  -- &0 & 26  \tabularnewline
+ $v_{129}    $ & $v_{61}$ & $A_{55,2}$ & $B_{4}$& $S2 rel. Dauer Bereich II                 $ &1 & 4  \tabularnewline
+ $v_{130} (E)$ & $v_{61}$ & $A_{55,3}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{131} (E)$ & $v_{63}$ & $A_{25,1}$ & $B_{4}$&  -- &0 & 25  \tabularnewline
+ $v_{132} (E)$ & $v_{63}$ & $A_{25,2}$ & $B_{2}$&  -- &0 & 1  \tabularnewline
+ $v_{133} (E)$ & $v_{65}$ & $A_{59,1}$ & $B_{2}$&  -- &0 & 1  \tabularnewline
+ $v_{134} (E)$ & $v_{65}$ & $A_{59,3}$ & $B_{4}$&  -- &0 & 2  \tabularnewline
+ $v_{135} (E)$ & $v_{65}$ & $A_{59,4}$ & $B_{4}$&  -- &0 & 6  \tabularnewline
+ $v_{136} (E)$ & $v_{65}$ & $A_{59,5}$ & $B_{1}$&  -- &0 & 1  \tabularnewline
+ $v_{137} (E)$ & $v_{67}$ & $A_{107,2}$ & $B_{4}$&  -- &0 & 5  \tabularnewline
+ $v_{138}    $ & $v_{67}$ & $A_{107,3}$ & $B_{4}$& $S1 Minimum Bereich III                   $ &1 & 6  \tabularnewline
+ $v_{139} (E)$ & $v_{67}$ & $A_{107,4}$ & $B_{4}$&  -- &0 & 5  \tabularnewline
+ $v_{140} (E)$ & $v_{67}$ & $A_{107,5}$ & $B_{1}$&  -- &0 & 1  \tabularnewline
+ $v_{141} (E)$ & $v_{68}$ & $A_{59,1}$ & $B_{2}$&  -- &0 & 8  \tabularnewline
+ $v_{142} (E)$ & $v_{68}$ & $A_{59,2}$ & $B_{2}$&  -- &0 & 6  \tabularnewline
+ $v_{143}    $ & $v_{68}$ & $A_{59,3}$ & $B_{4}$& $S1 Trendmaximum Bereich IV               $ &2 & 5  \tabularnewline
+ $v_{144} (E)$ & $v_{68}$ & $A_{59,4}$ & $B_{2}$&  -- &0 & 1  \tabularnewline
+ $v_{145} (E)$ & $v_{71}$ & $A_{71,2}$ & $B_{2}$&  -- &0 & 19  \tabularnewline
+ $v_{146} (E)$ & $v_{71}$ & $A_{71,3}$ & $B_{4}$&  -- &0 & 2  \tabularnewline
+ $v_{147} (E)$ & $v_{72}$ & $A_{3,1}$ & $B_{1}$&  -- &0 & 7  \tabularnewline
+ $v_{148} (E)$ & $v_{72}$ & $A_{3,3}$ & $B_{6}$&  -- &0 & 2  \tabularnewline
+ $v_{149} (E)$ & $v_{82}$ & $A_{1,1}$ & $B_{1}$&  -- &0 & 16  \tabularnewline
+ $v_{150} (E)$ & $v_{82}$ & $A_{1,2}$ & $B_{6}$&  -- &0 & 1  \tabularnewline
+ $v_{151} (E)$ & $v_{83}$ & $A_{1,2}$ & $B_{6}$&  -- &0 & 1  \tabularnewline
+ $v_{152} (E)$ & $v_{83}$ & $A_{1,3}$ & $B_{5}$&  -- &0 & 2  \tabularnewline
+ $v_{153} (E)$ & $v_{84}$ & $A_{66,1}$ & $B_{4}$&  -- &0 & 31  \tabularnewline
+ $v_{154} (E)$ & $v_{84}$ & $A_{66,2}$ & $B_{1}$&  -- &0 & 1  \tabularnewline
+ $v_{155} (E)$ & $v_{102}$ & $A_{17,4}$ & $B_{3}$&  -- &0 & 1  \tabularnewline
+ $v_{156} (E)$ & $v_{102}$ & $A_{17,5}$ & $B_{6}$&  -- &0 & 5  \tabularnewline
+ $v_{157} (E)$ & $v_{113}$ & $A_{9,2}$ & $B_{6}$&  -- &0 & 1  \tabularnewline
+ $v_{158} (E)$ & $v_{113}$ & $A_{9,3}$ & $B_{3}$&  -- &0 & 1  \tabularnewline
+ $v_{159} (E)$ & $v_{113}$ & $A_{9,4}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{160} (E)$ & $v_{115}$ & $A_{25,2}$ & $B_{3}$&  -- &0 & 1  \tabularnewline
+ $v_{161} (E)$ & $v_{115}$ & $A_{25,3}$ & $B_{6}$&  -- &0 & 2  \tabularnewline
+ $v_{162} (E)$ & $v_{116}$ & $A_{21,1}$ & $B_{4}$&  -- &0 & 1  \tabularnewline
+ $v_{163} (E)$ & $v_{116}$ & $A_{21,2}$ & $B_{6}$&  -- &0 & 8  \tabularnewline
+ $v_{164} (E)$ & $v_{129}$ & $A_{31,1}$ & $B_{2}$&  -- &0 & 1  \tabularnewline
+ $v_{165} (E)$ & $v_{129}$ & $A_{31,5}$ & $B_{4}$&  -- &0 & 3  \tabularnewline
+ $v_{166} (E)$ & $v_{138}$ & $A_{8,1}$ & $B_{4}$&  -- &0 & 5  \tabularnewline
+ $v_{167} (E)$ & $v_{138}$ & $A_{8,2}$ & $B_{1}$&  -- &0 & 1  \tabularnewline
+ $v_{168} (E)$ & $v_{143}$ & $A_{27,2}$ & $B_{2}$&  -- &0 & 2  \tabularnewline
+ $v_{169} (E)$ & $v_{143}$ & $A_{27,4}$ & $B_{4}$&  -- &0 & 3  \tabularnewline
+\bottomrule
+\end{supertabular}
+\end{center}
+\end{footnotesize}
